@@ -6,12 +6,19 @@
 Portfolio-claude-gracious-ritchie-op5u93/
 ├── index.html                 # Main portfolio page
 ├── css/
-│   └── style.css             # Portfolio styles (glassmorphism)
+│   └── style.css             # Portfolio styles (warm editorial)
 ├── js/
 │   └── main.js               # Portfolio JavaScript
 ├── assets/                   # Portfolio assets (images, icons)
 │   ├── photo.png
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── previews/            # Demo screenshots for project grid
+│       ├── 01-lumiere.jpg
+│       ├── 02-devdash.jpg
+│       ├── 03-taskly.jpg
+│       ├── 04-shopmanager.jpg
+│       ├── 05-aura.jpg
+│       └── 06-listed.jpg
 └── demos/                    # Individual demo projects
     ├── lumiere/             # Luxury fashion e-commerce
     │   ├── index.html       # Landing page
@@ -222,7 +229,8 @@ Images in Lumière are from Unsplash and Pexels, subject to their respective lic
 
 ---
 
-**Last Updated**: November 12, 2026  
+**Last Updated**: November 29, 2026
+**Style**: Warm editorial (Figtree + Newsreader, grain texture, floating sidebar)
 **Total Demos**: 6 individual projects + main portfolio  
 **Total Files**: ~40 HTML/CSS/JS files  
 **Ready for deployment**: ✅ Yes

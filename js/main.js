@@ -11,22 +11,28 @@
   var PROJECTS = [
     { n: '01', cat: 'E-Commerce · Multi-page demo', title: 'Lumière — Luxury Fashion',
       blurb: 'A multi-page luxury fashion website with real product photography, working shop with filters and sorting, brand story, and contact form.',
-      tags: ['HTML', 'CSS', 'JavaScript', 'Responsive'], demo: 'demos/lumiere/index.html' },
+      tags: ['HTML', 'CSS', 'JavaScript', 'Responsive'], demo: 'demos/lumiere/index.html',
+      img: 'assets/previews/01-lumiere.jpg' },
     { n: '02', cat: 'Dashboard · Multi-page demo', title: 'DevDash — Analytics UI',
       blurb: 'A responsive analytics console with custom SVG revenue charts, sortable orders, CSV export and a working theme switch.',
-      tags: ['HTML', 'CSS', 'JavaScript', 'SVG'], demo: 'demos/devdash/index.html' },
+      tags: ['HTML', 'CSS', 'JavaScript', 'SVG'], demo: 'demos/devdash/index.html',
+      img: 'assets/previews/02-devdash.jpg' },
     { n: '03', cat: 'Productivity · Multi-page demo', title: 'Taskly — Kanban Board',
       blurb: 'A local-first kanban board with drag-and-drop, inline editing, label filters, JSON export and a keyboard-friendly flow.',
-      tags: ['HTML', 'CSS', 'JavaScript', 'LocalStorage'], demo: 'demos/taskly/index.html' },
+      tags: ['HTML', 'CSS', 'JavaScript', 'LocalStorage'], demo: 'demos/taskly/index.html',
+      img: 'assets/previews/03-taskly.jpg' },
     { n: '04', cat: 'Inventory · Multi-page demo', title: 'ShopManager — Inventory System',
       blurb: 'A studio inventory ledger with search, filters, restocking, a reorder queue, reporting and CSV export.',
-      tags: ['HTML', 'CSS', 'JavaScript', 'CRUD UI'], demo: 'demos/shopmanager/index.html' },
+      tags: ['HTML', 'CSS', 'JavaScript', 'CRUD UI'], demo: 'demos/shopmanager/index.html',
+      img: 'assets/previews/04-shopmanager.jpg' },
     { n: '05', cat: 'Product finder · Multi-page demo', title: 'Aura — Scent Finder',
       blurb: 'Describe a mood, note or budget in plain language and Aura ranks sixteen fragrances entirely in the browser — no API calls.',
-      tags: ['HTML', 'CSS', 'JavaScript', 'Local data'], demo: 'demos/aura/index.html' },
+      tags: ['HTML', 'CSS', 'JavaScript', 'Local data'], demo: 'demos/aura/index.html',
+      img: 'assets/previews/05-aura.jpg' },
     { n: '06', cat: 'E-Commerce · Multi-page demo', title: 'Listed — Product Copy Studio',
       blurb: 'A product copy workspace built from real fashion listing work: benefit-led descriptions, fabric and size details, search metadata and a live readiness check.',
       tags: ['Product Listing', 'Copywriting', 'SEO', 'HTML/CSS/JS'], demo: 'demos/listed/index.html',
+      img: 'assets/previews/06-listed.jpg',
       samples: [
         { h: 'Lina – Summer jacket in linen', p: 'Pair effortlessly with summer pants or dresses for a stylish look. Timeless color options that shine.',
           l: ['Looks great with any outfit', 'Colors that shine', 'Complements your style'] },
@@ -70,66 +76,65 @@
   }
   menuBtn.addEventListener('click', function () { sideOpen(!side.classList.contains('open')); });
   scrim.addEventListener('click', function () { sideOpen(false); });
+  $('#sideClose').addEventListener('click', function () { sideOpen(false); });
   side.addEventListener('click', function (e) { if (e.target.closest('.side-nav a')) sideOpen(false); });
 
-  /* ---- Projects carousel ---- */
-  var stage = $('#stage'), modal = $('#projectModal'), body = $('#pmBody'), counter = $('#carCount');
-  var cards = [], idx = 0;
-  function pad(n) { return n < 10 ? '0' + n : String(n); }
-  PROJECTS.forEach(function (p, i) {
-    var b = el('div', 'pcard');
-    b.setAttribute('role', 'group');
-    b.setAttribute('aria-label', p.title);
-    b.appendChild(el('span', 'lbl', p.cat));
-    b.appendChild(el('h3', null, p.title));
-    b.appendChild(el('p', null, p.blurb));
-    b.appendChild(tagList(p.tags));
-    if (p.demo) {
-      var demoTag = el('span', 'more', 'Open demo →');
-      b.appendChild(demoTag);
+  /* ---- Projects grid ---- */
+  var modal = $('#projectModal'), body = $('#pmBody');
+  var grid = $('#projectGrid');
+
+  function projectCard(p, i) {
+    var card = el('article', 'proj');
+
+    if (p.img) {
+      var shot = el('a', 'proj__shot');
+      shot.href = p.demo;
+      shot.setAttribute('aria-label', 'Open ' + p.title + ' demo');
+      var im = el('img');
+      im.src = p.img;
+      im.alt = p.title + ' home page';
+      im.width = 1280;
+      im.height = 800;
+      im.loading = 'lazy';
+      im.decoding = 'async';
+      shot.appendChild(im);
+      card.appendChild(shot);
     } else {
-      b.appendChild(el('span', 'more', 'View details →'));
+      var alt = el('div', 'proj__shot proj__shot--alt');
+      alt.appendChild(el('span', 'proj__alt-num', p.n));
+      var altIn = el('span', 'proj__alt-tag', 'UI/UX');
+      alt.appendChild(altIn);
+      card.appendChild(alt);
     }
-    b.addEventListener('click', function () {
-      if (i === idx) { openProject(i); } else { idx = i; layout(); }
-    });
-    b.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); }
-    });
-    stage.appendChild(b);
-    cards.push(b);
-  });
-  function layout() {
-    var narrow = stage.clientWidth < 520;
-    cards.forEach(function (c, i) {
-      var d = i - idx, a = Math.abs(d);
-      var x = d * (narrow ? 52 : 62), r = d * 6, sc = d === 0 ? 1 : 0.9;
-      c.style.transform = 'translateX(' + x + '%) rotate(' + r + 'deg) scale(' + sc + ')';
-      c.style.opacity = a > 1 ? 0 : (d === 0 ? 1 : 0.85);
-      c.style.zIndex = String(10 - a);
-      c.style.pointerEvents = a > 1 ? 'none' : 'auto';
-      c.classList.toggle('is-center', d === 0);
-      c.setAttribute('aria-hidden', a > 1 ? 'true' : 'false');
-      c.tabIndex = d === 0 ? 0 : -1;
-    });
-    counter.textContent = pad(idx + 1) + ' / ' + pad(PROJECTS.length);
+
+    card.appendChild(el('p', 'proj__meta', p.n + ' — ' + p.cat));
+    card.appendChild(el('h3', null, p.title));
+    card.appendChild(el('p', null, p.blurb));
+    card.appendChild(tagList(p.tags));
+
+    var foot = el('div', 'proj__foot');
+    var details = el('button', null, 'Details');
+    details.type = 'button';
+    details.addEventListener('click', function () { openProject(i); });
+    foot.appendChild(details);
+    if (p.demo) {
+      var demo = el('a', null, 'Open demo ↗');
+      demo.href = p.demo;
+      foot.appendChild(demo);
+    }
+    if (p.link) {
+      var ext = el('a', null, p.linkLabel + ' ↗');
+      ext.href = p.link;
+      ext.target = '_blank';
+      ext.rel = 'noopener noreferrer';
+      foot.appendChild(ext);
+    }
+    card.appendChild(foot);
+
+    return card;
   }
-  function step(n) { idx = Math.max(0, Math.min(PROJECTS.length - 1, idx + n)); layout(); }
-  $('#prev').addEventListener('click', function () { step(-1); });
-  $('#next').addEventListener('click', function () { step(1); });
-  stage.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') { step(-1); } else if (e.key === 'ArrowRight') { step(1); }
-  });
-  var tx = null;
-  stage.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
-  stage.addEventListener('touchend', function (e) {
-    if (tx == null) return;
-    var dx = e.changedTouches[0].clientX - tx;
-    tx = null;
-    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
-  });
-  window.addEventListener('resize', layout);
-  layout();
+
+  PROJECTS.forEach(function (p, i) { grid.appendChild(projectCard(p, i)); });
 
   function openProject(i) {
     var p = PROJECTS[i];
@@ -221,8 +226,10 @@
   });
   pal.addEventListener('click', function (e) { if (e.target === pal) pal.close(); });
   doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && side.classList.contains('open')) sideOpen(false);
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.open ? pal.close() : openPal(); }
   });
+  window.addEventListener('resize', function () { if (window.innerWidth > 920 && side.classList.contains('open')) sideOpen(false); });
 
   /* ---- Active nav link + reveal ---- */
   var navA = $$('.side-nav a');
