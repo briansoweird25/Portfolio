@@ -10,7 +10,7 @@ Portfolio-claude-gracious-ritchie-op5u93/
 ├── js/
 │   └── main.js               # Portfolio JavaScript
 ├── assets/                   # Portfolio assets (images, icons)
-│   ├── photo.png
+│   ├── photo.jpg
 │   ├── favicon.svg
 │   └── previews/            # Demo screenshots for project grid
 │       ├── 01-lumiere.jpg

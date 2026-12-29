@@ -17,7 +17,7 @@
 
 ## Layout
 
-- **Hero:** 240px circular greyscale portrait (color on hover), name, role, bio, link row (email/phone/figma ↗).
+- **Hero:** 240px circular greyscale portrait (`assets/photo.jpg` — formal studio photo, head-and-shoulders crop, color on hover), name, role, bio, link row (email/phone/figma ↗).
 - **Stats:** three-column grid — `4+ yrs` Experience, `7` Projects, `PH` Country — each with a top-right ↗ arrow. Sub-meta line: "Available for freelance · Antipolo City · E-commerce background".
 - **Feature card:** red gradient accent card ("Right now — Building real projects."), links to #projects, arrow animates on hover.
 - **Projects grid:** two-column (single on ≤700px), seven `.proj` article cards. Six have `assets/previews/*.jpg` screenshots (lazy-loaded, 16:10 aspect, rounded 12px). #07 is a `.proj__shot--alt` tile with a big "07" number. Each card: meta label, title, blurb, tag chips, foot row (Details button → modal, demo/external link).
